@@ -1,0 +1,168 @@
+:root {
+  --bg: #0f1226;
+  --card: #161a39;
+  --muted: #9aa3b2;
+  --text: #e6e9f2;
+  --accent: #6f8cff;
+  --accent-2: #00d4ff;
+  --danger: #ff5d5d;
+  --ring: rgba(111, 140, 255, 0.45);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% 10%, #18204a 0%, transparent 60%),
+              radial-gradient(1000px 500px at 80% 0%, #142057 0%, transparent 60%),
+              var(--bg);
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.container {
+  width: min(780px, 92vw);
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.0));
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: 0.3px;
+}
+
+.guess {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.guess-label { color: var(--muted); }
+.guess-controls { display: inline-flex; gap: 8px; }
+
+.guess-btn {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: #11152f;
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+.guess-btn:hover { transform: translateY(-1px); }
+.guess-btn.selected {
+  background: linear-gradient(180deg, #1b2250, #121738);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px var(--ring);
+}
+
+.stage {
+  height: 260px;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+  margin: 8px 0 10px;
+}
+
+.coin {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1200ms cubic-bezier(.2,.7,.2,1);
+  will-change: transform;
+}
+.coin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.45);
+  transform: translateZ(-1px);
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  backface-visibility: hidden;
+  border: 2px solid rgba(255,255,255,0.25);
+  background: radial-gradient(circle at 30% 30%, #f8f9ff 0%, #d8e1ff 8%, #9cb3ff 25%, #4961e7 60%, #2d3ca6 100%);
+  color: #0f1a56;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+}
+.side.heads { transform: rotateY(0deg) translateZ(2px); }
+.side.tails {
+  transform: rotateY(180deg) translateZ(2px);
+  background: radial-gradient(circle at 30% 30%, #fff8f8 0%, #ffe0e0 8%, #ffb2b2 25%, #ff6d6d 60%, #c83e3e 100%);
+  color: #4d0f0f;
+}
+
+.controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 8px; }
+.primary, .secondary {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 10px 16px;
+  border-radius: 12px;
+  color: var(--text);
+  background: #101535;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+.primary {
+  background: linear-gradient(180deg, #1f265a, #171c44);
+  border-color: var(--accent);
+}
+.primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 6px var(--ring); }
+.primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.secondary:hover { border-color: var(--muted); }
+
+.status {
+  text-align: center;
+  min-height: 28px;
+  margin: 6px 0 10px;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.stat {
+  background: #10142f;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.stat span { color: var(--muted); }
+
+.hint {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
