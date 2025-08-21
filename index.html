@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flip a Coin</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Flip a Coin</h1>
+
+      <section class="guess" aria-label="Choose your guess">
+        <span class="guess-label">Your guess:</span>
+        <div class="guess-controls" role="group" aria-label="Heads or Tails">
+          <button class="guess-btn selected" data-guess="heads" aria-pressed="true">Heads</button>
+          <button class="guess-btn" data-guess="tails" aria-pressed="false">Tails</button>
+        </div>
+      </section>
+
+      <section class="stage" aria-live="polite">
+        <div class="coin" id="coin" aria-label="Coin">
+          <div class="side heads" aria-hidden="true">H</div>
+          <div class="side tails" aria-hidden="true">T</div>
+        </div>
+      </section>
+
+      <section class="controls">
+        <button id="flipBtn" class="primary">Flip</button>
+        <button id="resetBtn" class="secondary" title="Reset statistics">Reset stats</button>
+      </section>
+
+      <section id="status" class="status" aria-live="polite">Make a guess and flip!</section>
+
+      <section class="stats" aria-label="Game statistics">
+        <div class="stat"><span>Total</span><strong id="statTotal">0</strong></div>
+        <div class="stat"><span>Heads</span><strong id="statHeads">0</strong></div>
+        <div class="stat"><span>Tails</span><strong id="statTails">0</strong></div>
+        <div class="stat"><span>Wins</span><strong id="statWins">0</strong></div>
+        <div class="stat"><span>Losses</span><strong id="statLosses">0</strong></div>
+        <div class="stat"><span>Win rate</span><strong id="statRate">0%</strong></div>
+      </section>
+
+      <footer class="hint">Tip: press Space to flip; 1 for Heads, 2 for Tails</footer>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+  </html>
+
+
